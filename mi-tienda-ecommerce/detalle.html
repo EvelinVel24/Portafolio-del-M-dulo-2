@@ -10,7 +10,7 @@
 
     <header>
         <nav class="navbar">
-            <div class="logo">TiendaJS</div>
+            <div class="logo">🛍️ Lucifer Shop</div>
             <ul class="nav-links">
                 <li><a href="index.html">Volver a la tienda</a></li>
                 <li><a href="#">Carrito (0)</a></li>
@@ -18,25 +18,81 @@
         </nav>
     </header>
 
-    <main class="detail-container">
-        <div class="detail-image">
-            <img src="https://via.placeholder.com/400" alt="Producto Grande">
+    <main style="min-height: 60vh;">
+        
+        <!-- PRODUCTO 1:Clásico -->
+        <div id="clasico" class="detail-container product-view">
+            <div class="detail-image">
+                <img src="https://cdn.sanity.io/images/czqk28jt/prod_plk_us/3e04cf76b6993b2a4e8d276197831fc49f97c794-2000x1333.png?w=432&q=70&fit=max&auto=format" alt="Producto clasico">
+            </div>
+            <div class="detail-info">
+                <h2>Sandwich de pollo clasico</h2>
+                <p class="price-large">$8.000</p>
+                <p class="description">
+                    Un jugoso filete de pechuga de pollo marinada rebozado a mano, dos panes tostadas con mantequilla, pepinillos encurtidos y mayonesa.
+                </p>
+                <button class="btn-buy large">Agregar al Carrito 🛒</button>
+            </div>
         </div>
-        <div class="detail-info">
-            <h2>Zapatillas Urbanas Edición Especial</h2>
-            <p class="price-large">$25.000</p>
-            <p class="description">
-                Estas zapatillas combinan estilo y comodidad. Fabricadas con materiales 
-                resistentes y suela de goma antideslizante. Perfectas para el uso diario 
-                en la ciudad. Disponibles en varios colores.
-            </p>
-            <button class="btn-buy large">Agregar al Carrito 🛒</button>
+
+        <!-- PRODUCTO 2:Tocino -->
+        <div id="tocino" class="detail-container product-view">
+            <div class="detail-image">
+                <img src="https://cdn.sanity.io/images/czqk28jt/prod_plk_us/c4ae3c645ddf77317510bffebd6499ba56641cb1-2000x1333.png?w=432&q=70&fit=max&auto=format" alt="tocino">
+            </div>
+            <div class="detail-info">
+                <h2>Sandwich de pollo picante con tocino</h2>
+                <p class="price-large">$10.000</p>
+                <p class="description">
+                    Un jugoso filete de pechuga de pollo marinada rebozado a mano, dos panes tostadas con mantequilla, queso Havarti y tocino.
+                </p>
+                <button class="btn-buy large">Agregar al Carrito 🛒</button>
+            </div>
         </div>
+
+        <!-- PRODUCTO 3:Especial -->
+        <div id="especial" class="detail-container product-view">
+            <div class="detail-image">
+                <img src="https://cdn.sanity.io/images/czqk28jt/prod_plk_us/309d9c48e0cb08ab154e19297cb735eed433afa0-2000x1333.png?w=432&q=70&fit=max&auto=format" alt="Hamburguesita special">
+            </div>
+            <div class="detail-info">
+                <h2>Sandwich de pollo picante especial</h2>
+                <p class="price-large">$9.000</p>
+                <p class="description">
+                    Un jugoso filete de pechuga de pollo marinada rebozado a mano, dos panes tostadas con mantequilla, pepinillos encurtidos y una mayonesa muy picante.
+                </p>
+                <button class="btn-buy large">Agregar al Carrito 🛒</button>
+            </div>
+        </div>
+
     </main>
 
     <footer>
-        <p>&copy; 2025 Mi Tienda E-commerce.</p>
+        <p>&copy;  2025 Lucifer Shop. Todos los derechos reservados.</p>
+        <p>📍 Santiago, Chile | Contacto: contacto@lucifer.cl</p>
     </footer>
+
+    <!-- CÓDIGO para mostrar solo uno -->
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get('id');
+
+        const allProducts = document.querySelectorAll('.product-view');
+        allProducts.forEach(product => {
+            product.style.display = 'none';
+        });
+
+        if (productId) {
+            const selectedProduct = document.getElementById(productId);
+            if (selectedProduct) {
+                selectedProduct.style.display = 'flex';
+            } else {
+                if(allProducts.length > 0) allProducts[0].style.display = 'flex';
+            }
+        } else {
+            if(allProducts.length > 0) allProducts[0].style.display = 'flex';
+        }
+    </script>
 
 </body>
 </html>
